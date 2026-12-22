@@ -10,7 +10,7 @@ This agent should be similar to that of an agent harness, and likely future use 
 Some use case I can think of (so far):
 - An agent for Penetration Testing
     - Locating vulnerabilities
-    - Using penetest tools with guardrails
+    - Using pentest tools with guardrails
     - Storage of evidence and logs
     - Reporting
 - An agent for Vulnerability Management
@@ -40,3 +40,14 @@ Maarten Grootendorst and Jay Alammar for the awesome book!
 and anyone who is reading this!
 
 May you find this useful to you, and if you have any feedback/bug/issues, do let me know 😊
+
+## Project Structure (as of latest commit)
+```text
+my-project/
+├── main.py                # Instantiates the agent
+├── agent.py               # The main program that performs tasks, using locally hosted LLM models (Tested for Ollama) 
+├── agent_api.py           # Same as the above, but uses LLM models from Gemini (Tested) 
+├── llm.py                 # Brain of the agent, but runs on locally hosted models (Tested for Ollama)
+├── llm_api.py             # Same as above, but defines the LLM models from Gemini (Tested)
+└── README.md              # Project overview and setup instructions
+```

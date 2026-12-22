@@ -1,7 +1,9 @@
-from agent import Agent, LLM
+from agent_api import Agent, LLM
 
 # Initialise the LLM
-llm = LLM(model="gemma4:e4b")
+llm = LLM(
+    model = "gemini-3.8-flash"
+)
 
 # Initialise the agent and pass the LLM
 agent = Agent(llm)
