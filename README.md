@@ -29,21 +29,13 @@ Some use case I can think of (so far):
 - And more....!!!
 
 ## Purpose
----
 As a basic agent, this repo would primarily be used to help myself and whoever is reading this, learn the basics of creating an agent, expanding this agent to other cases, or simply just forking this entire repo to set this as your base agent for your own things.
 
 While i am following O'Reilly's book as a guide for this project, I will make modifications from the original book to fit my use case. Changes will be made known in my guide (or future guide if this has not been done at the time of this writing)
 
-## Many thanks
----
-Maarten Grootendorst and Jay Alammar for the awesome book!
-and anyone who is reading this!
-
-May you find this useful to you, and if you have any feedback/bug/issues, do let me know 😊
-
 ## Project Structure (as of latest commit)
 ```text
-my-project/
+AI-Agent001/
 ├── main.py                # Instantiates the agent
 ├── agent.py               # The main program that performs tasks, using locally hosted LLM models (Tested for Ollama) 
 ├── agent_api.py           # Same as the above, but uses LLM models from Gemini (Tested) 
@@ -51,3 +43,14 @@ my-project/
 ├── llm_api.py             # Same as above, but defines the LLM models from Gemini (Tested)
 └── README.md              # Project overview and setup instructions
 ```
+
+## Running this project
+```
+python main.py
+```
+
+## Many thanks
+Maarten Grootendorst and Jay Alammar for the awesome book!
+and anyone who is reading this!
+
+May you find this useful to you, and if you have any feedback/bug/issues, do let me know 😊
