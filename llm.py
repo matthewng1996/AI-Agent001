@@ -18,8 +18,8 @@ class LLM:
             base_url: str = "http://localhost:11434/v1",
             api_key: str = "no_key",
             think: bool = False,
-            ):
-
+            temperature: float | None = None,
+        ):
         """
         Initialize LLM with given model.
         """
@@ -27,6 +27,7 @@ class LLM:
         self.base_url = base_url
         self.api_key = api_key
         self.think = think
+        self.temperature = temperature
 
     def generate (
             self,
@@ -43,11 +44,15 @@ class LLM:
             "messages" : messages,
         }
 
-        #Tools and Reasoning
+        # Tools and Reasoning
         if tools:
             body["tools"] = tools
         if not self.think:
             body["reasoning_effort"] = "none"
+        else:
+            body["reasoning_effort"] = "medium"
+        if self.temperature is not None:
+            body["temperature"] = self.temperature
 
         #POST request to the OpenAI-compatible /chat/completions endpoint
         request = urllib.request.Request (

@@ -1,4 +1,5 @@
 from llm_api import LLM
+from trajectory import Trajectory
 
 class Agent:
     """
@@ -6,11 +7,12 @@ class Agent:
     also, for educational practice only.
     """
 
-    def __init__(self, llm: LLM):
+    def __init__(self, llm: LLM, trajectory: Trajectory):
         self.llm = llm 
         self.memory = None #Make the agent stateful - able to remember context and previous interactions
         self.tools = None #Allow agents to interact with digital environment
         self.planner = None #Plan and reflect - break down tasks into smaller actionable steps
+        self.trajectory = trajectory
 
     def run (self, task: str) -> str:
         return self._step(task)
@@ -22,4 +24,5 @@ class Agent:
                 "content" : task
             }
         ])
+        self.trajectory.add(response)
         return response.content

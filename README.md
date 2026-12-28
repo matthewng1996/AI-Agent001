@@ -41,6 +41,8 @@ AI-Agent001/
 ├── agent_api.py           # Same as the above, but uses LLM models from Gemini (Tested) 
 ├── llm.py                 # Brain of the agent, but runs on locally hosted models (Tested for Ollama)
 ├── llm_api.py             # Same as above, but defines the LLM models from Gemini (Tested)
+├── utils.py               # Utility/helper functions - currently set to output HTML file for trajectory analysis
+├── trajectory.py          # Main trajectory class to track full sequences of reasoning steps, tool calls, observations, and turns an agent takes to finish a given task
 └── README.md              # Project overview and setup instructions
 ```
 
